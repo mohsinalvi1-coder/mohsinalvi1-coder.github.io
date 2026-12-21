@@ -4,13 +4,74 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mohsin Alvi | Notes on AI, Policy, and Real Systems</title>
-  <meta name="description" content="Personal notes and essays by Mohsin Alvi on AI, commercialization, agentic actions, physical AI, tech policy, and progressive politics." />
+  <meta name="description" content="Personal site and essays by Mohsin Alvi, Google Lead PM working on agents that take actions in Maps, AI discovery, and agent commerce. Personal views on AI, policy, commercialization, and physical AI." />
+  <meta name="author" content="Mohsin Alvi" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://mohsinalvi1-coder.github.io/" />
+  <meta name="theme-color" content="#faf8f5" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#141312" media="(prefers-color-scheme: dark)" />
+
+  <!-- Open Graph -->
+  <meta property="og:site_name" content="Mohsin Alvi" />
   <meta property="og:title" content="Mohsin Alvi | Notes on AI, Policy, and Real Systems" />
-  <meta property="og:description" content="Personal essays on AI, policy, commercialization, physical AI, and agentic systems. Views are strictly my own." />
+  <meta property="og:description" content="Personal essays on AI commercialization, agentic actions, physical AI, policy, and pragmatic progressive politics. Views are strictly my own." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://mohsinalvi1-coder.github.io/" />
+  <meta property="og:locale" content="en_US" />
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Mohsin Alvi | Notes on AI, Policy, and Real Systems" />
+  <meta name="twitter:description" content="Personal essays on AI, policy, commercialization, physical AI, and agentic systems. Views are strictly my own." />
+
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231c1917'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='36' fill='%23faf8f5'%3EM%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="styles.css" />
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "name": "Mohsin Alvi",
+        "url": "https://mohsinalvi1-coder.github.io/",
+        "jobTitle": "Lead Product Manager",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "Google"
+        },
+        "alumniOf": [
+          "University of California, Berkeley, Haas School of Business",
+          "Johns Hopkins University",
+          "University of Illinois Urbana-Champaign"
+        ],
+        "sameAs": [
+          "https://www.linkedin.com/in/mohsinalvi1/",
+          "https://github.com/mohsinalvi1-coder"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "name": "Mohsin Alvi",
+        "url": "https://mohsinalvi1-coder.github.io/",
+        "description": "Personal notes and essays by Mohsin Alvi on AI, commercialization, agentic actions, physical AI, policy, and politics."
+      },
+      {
+        "@type": "BlogPosting",
+        "headline": "Between the Doomers and the Moonshotters",
+        "description": "Why both ends of the AI debate miss what actually matters: real incentives, physical constraints, and who holds the steering wheel.",
+        "datePublished": "2026-12-20",
+        "author": {
+          "@type": "Person",
+          "name": "Mohsin Alvi"
+        },
+        "url": "https://mohsinalvi1-coder.github.io/#essay/between-the-doomers-and-the-moonshotters"
+      }
+    ]
+  }
+  </script>
+
   <script>
     (function () {
       try {
@@ -23,6 +84,8 @@
   </script>
 </head>
 <body>
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <!-- Reading progress bar (visible on essay view) -->
   <div id="progress-shell" class="progress-shell hidden" aria-hidden="true">
@@ -43,11 +106,17 @@
   <!-- Site Header -->
   <header class="site-header">
     <div class="container header-inner">
-      <button id="brand-home" type="button" class="wordmark" onclick="navigateTo('home')">
-        Mohsin Alvi
-      </button>
+      <div class="header-top">
+        <button id="brand-home" type="button" class="wordmark" onclick="navigateTo('home')">
+          Mohsin Alvi
+        </button>
 
-      <div class="header-controls">
+        <button id="theme-toggle-mobile" type="button" class="theme-toggle theme-toggle-mobile" onclick="toggleTheme()" aria-label="Toggle color theme">
+          Dark
+        </button>
+      </div>
+
+      <div class="header-nav-wrap">
         <nav aria-label="Primary navigation" class="site-nav">
           <button id="nav-home" type="button" class="nav-link" onclick="navigateTo('home')" aria-current="page">
             Home
@@ -63,45 +132,68 @@
           </button>
         </nav>
 
-        <button id="theme-toggle" type="button" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle color theme">
+        <button id="theme-toggle-desktop" type="button" class="theme-toggle theme-toggle-desktop" onclick="toggleTheme()" aria-label="Toggle color theme">
           Dark
         </button>
       </div>
     </div>
   </header>
 
-  <main class="container site-main">
+  <main id="main-content" class="container site-main">
 
     <!-- ==================== VIEW: HOME ==================== -->
     <section id="view-home" class="view-panel">
       <div class="masthead">
         <p class="eyebrow">Personal Notebook</p>
         <h1>
-          Notes on AI, policy, commercialization, and building systems that actually hold up in the real world.
+          Notes on AI, policy, commercialization, and building systems that hold up in the real world.
         </h1>
         <p class="masthead-lead">
-          I spend my days thinking about consumer products, AI, and how new technology meets real markets. Most of the public debate right now sits at two noisy extremes: people convinced AI will end the world by Friday, and moonshot capitalists convinced unregulated scale fixes everything. I think both camps miss the real work.
+          I am a Lead PM at Google working on agents that take actions in Maps, AI discovery, and agent commerce. Most of the public AI debate sits at two noisy extremes: people convinced AI will end the world by Friday, and moonshot capitalists convinced unregulated scale fixes everything. I write here about the harder middle ground.
         </p>
         <div class="button-row">
           <button id="hero-read-essay" type="button" class="btn-primary" onclick="navigateTo('essay')">
-            Read the first essay
+            Read Issue 01
           </button>
-          <button id="hero-positions" type="button" class="btn-secondary" onclick="navigateTo('positions')">
-            Read where I stand
+          <button id="hero-about" type="button" class="btn-secondary" onclick="navigateTo('about')">
+            About &amp; Contact
           </button>
         </div>
       </div>
 
-      <!-- Featured Published Essay -->
+      <!-- High-Level Snapshot Strip -->
+      <div class="snapshot-grid" aria-label="Quick overview">
+        <div class="snapshot-item">
+          <p class="snapshot-label">Now</p>
+          <p class="snapshot-text">
+            <strong>Google Lead PM</strong> working on agents that take actions in Maps, focused on AI discovery and agent commerce.
+          </p>
+        </div>
+        <div class="snapshot-item">
+          <p class="snapshot-label">Before Tech</p>
+          <p class="snapshot-text">
+            Taught high school math in Baltimore City and worked in hospital operations before moving into consumer products.
+          </p>
+        </div>
+        <div class="snapshot-item">
+          <p class="snapshot-label">Themes</p>
+          <p class="snapshot-text">
+            AI commercialization, agentic actions, physical AI, tech policy, and pragmatic progressive politics.
+          </p>
+        </div>
+      </div>
+
+      <!-- Writing Section: Featured + Schedule -->
       <div class="block-section">
         <div class="section-header">
-          <h2 class="section-label">Latest Essay</h2>
-          <span class="section-hint">Issue 01</span>
+          <h2 class="section-label">Essays</h2>
+          <span class="section-hint">Issue 01 published, more on the calendar</span>
         </div>
 
         <article class="featured-card">
           <div class="meta-line">
-            <span>December 20, 2026</span>
+            <span class="status-badge is-published">Published</span>
+            <span>Dec 20, 2026</span>
             <span>/</span>
             <span>7 min read</span>
             <span>/</span>
@@ -120,18 +212,51 @@
 
           <div class="featured-footer">
             <button id="card-read-essay" type="button" class="link-accent" onclick="navigateTo('essay')">
-              Continue reading &rarr;
+              Read the full essay &rarr;
             </button>
             <span class="note-muted">Personal view only</span>
           </div>
         </article>
+
+        <p class="queue-heading">Upcoming Schedule</p>
+        <ul class="draft-list">
+          <li class="draft-item">
+            <div>
+              <p class="draft-title">When Ads Become Actions</p>
+              <p class="draft-desc">Why AI commercialization needs alignment from day one, before clutter ruins the interface.</p>
+            </div>
+            <div class="draft-meta">
+              <span class="status-badge">Drafting / Jan 2027</span>
+            </div>
+          </li>
+          <li class="draft-item">
+            <div>
+              <p class="draft-title">Why Physical AI Keeps Us Honest</p>
+              <p class="draft-desc">Gravity, safety, and real-world latency leave a lot less room for empty benchmark hype.</p>
+            </div>
+            <div class="draft-meta">
+              <span class="status-badge">Outlined / Feb 2027</span>
+            </div>
+          </li>
+          <li class="draft-item">
+            <div>
+              <p class="draft-title">What a Baltimore Math Classroom Taught Me About Tech Policy</p>
+              <p class="draft-desc">Public institutions are not broken software waiting for a disruption pitch deck.</p>
+            </div>
+            <div class="draft-meta">
+              <span class="status-badge">Planned / Mar 2027</span>
+            </div>
+          </li>
+        </ul>
       </div>
 
       <!-- Interactive Themes Explorer -->
       <div class="block-section">
         <div class="section-header">
           <h2 class="section-label">What I Write About</h2>
-          <span class="section-hint">Select a topic to read the core thesis</span>
+          <button type="button" class="section-hint link-accent" style="min-height:auto;font-size:0.8rem;" onclick="navigateTo('positions')">
+            Read full positions &rarr;
+          </button>
         </div>
 
         <div class="topic-tabs" role="tablist" aria-label="Topics">
@@ -159,36 +284,23 @@
         </div>
       </div>
 
-      <!-- Upcoming Drafts -->
-      <div class="block-section">
-        <div class="section-header">
-          <h2 class="section-label">In the Notebook (Upcoming)</h2>
-          <span class="section-hint">Drafts</span>
+      <!-- Connect / Contact Strip -->
+      <div class="connect-band">
+        <div>
+          <h2>Say hello</h2>
+          <p>Always happy to compare notes on AI products, agent commerce, policy, or anything written here.</p>
         </div>
-
-        <ul class="draft-list">
-          <li class="draft-item">
-            <div>
-              <p class="draft-title">When Ads Become Actions</p>
-              <p class="draft-desc">Why AI commercialization needs alignment from day one, before clutter ruins the interface.</p>
-            </div>
-            <span class="draft-status">Sketching</span>
-          </li>
-          <li class="draft-item">
-            <div>
-              <p class="draft-title">Why Physical AI Keeps Us Honest</p>
-              <p class="draft-desc">Gravity, safety, and real-world latency leave a lot less room for empty benchmark hype.</p>
-            </div>
-            <span class="draft-status">Sketching</span>
-          </li>
-          <li class="draft-item">
-            <div>
-              <p class="draft-title">What a Baltimore Math Classroom Taught Me About Tech Policy</p>
-              <p class="draft-desc">Public institutions are not broken software waiting for a disruption pitch deck.</p>
-            </div>
-            <span class="draft-status">Sketching</span>
-          </li>
-        </ul>
+        <div class="contact-links">
+          <a href="https://www.linkedin.com/in/mohsinalvi1/" target="_blank" rel="noopener noreferrer" class="btn-primary">
+            LinkedIn &nearr;
+          </a>
+          <a href="mailto:mohsinalvi1@gmail.com" class="btn-secondary">
+            Email
+          </a>
+          <a href="https://github.com/mohsinalvi1-coder" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+            GitHub
+          </a>
+        </div>
       </div>
     </section>
 
@@ -201,18 +313,19 @@
           </button>
 
           <div class="reader-tools">
-            <span class="tool-label">Text size</span>
-            <button type="button" id="size-sm" class="size-btn" onclick="setFontSize('sm')">S</button>
-            <button type="button" id="size-md" class="size-btn active" onclick="setFontSize('md')">M</button>
-            <button type="button" id="size-lg" class="size-btn" onclick="setFontSize('lg')">L</button>
+            <span class="tool-label">Size</span>
+            <button type="button" id="size-sm" class="size-btn" onclick="setFontSize('sm')" aria-label="Small text">S</button>
+            <button type="button" id="size-md" class="size-btn active" onclick="setFontSize('md')" aria-label="Medium text">M</button>
+            <button type="button" id="size-lg" class="size-btn" onclick="setFontSize('lg')" aria-label="Large text">L</button>
           </div>
         </div>
 
         <header class="essay-header">
           <div class="meta-line">
+            <span class="status-badge is-published">Published</span>
             <span>Issue 01</span>
             <span>/</span>
-            <span>December 20, 2026</span>
+            <span>Dec 20, 2026</span>
             <span>/</span>
             <span>7 min read</span>
           </div>
@@ -226,6 +339,16 @@
           <div class="essay-note">
             Note: These are my personal views and do not represent Google or any other employer or organization.
           </div>
+
+          <details class="essay-toc">
+            <summary>Sections in this essay</summary>
+            <ol>
+              <li><a href="#sec-doomers">What the doomers get wrong</a></li>
+              <li><a href="#sec-moonshot">What the moonshot capitalists get wrong</a></li>
+              <li><a href="#sec-optimism">Why physical AI and agentic actions keep me optimistic</a></li>
+              <li><a href="#sec-progressive">A progressive case for building, with rules</a></li>
+            </ol>
+          </details>
         </header>
 
         <article id="essay-prose" class="essay-body size-md">
@@ -245,7 +368,7 @@
             I find myself arguing with both rooms. Not because I like sitting on the fence, and not because I think AI is unimportant. I think AI is genuinely path bending. The problem is that both extremes let powerful people off the hook for the harder, less glamorous work right in front of us.
           </p>
 
-          <h2>What the doomers get wrong</h2>
+          <h2 id="sec-doomers">What the doomers get wrong</h2>
 
           <p>
             Start with the doom crowd. Spending years debating science fiction extinction timelines feels serious, but in practice it sucks oxygen away from problems that are already real.
@@ -259,7 +382,7 @@
             Fear also pushes ordinary people away from tools they should be helping shape. When a public school teacher, a nurse, or a small business owner is told this technology is either a magic wand or an existential threat, neither message helps them use it well or push back when a vendor sells them junk.
           </p>
 
-          <h2>What the moonshot capitalists get wrong</h2>
+          <h2 id="sec-moonshot">What the moonshot capitalists get wrong</h2>
 
           <p>
             The all-in accelerationists are no better. Their worldview assumes that if you just scale the technology fast enough, economic growth will outrun every messy consequence.
@@ -277,7 +400,7 @@
             In consumer software, if an experiment goes sideways, you roll back a flag and apologize in a blog post. In healthcare, education, local transit, or household finance, regular people absorb the cost when someone moves fast and breaks things. Unchecked markets are great at chasing short-term engagement and terrible at protecting long-term trust. A lot of real product work is simply saying no to changes that test well on a quarterly business metric and badly on user trust.
           </p>
 
-          <h2>Why physical AI and agentic actions keep me optimistic</h2>
+          <h2 id="sec-optimism">Why physical AI and agentic actions keep me optimistic</h2>
 
           <p>
             For all my skepticism of the loudest voices, I am not a cynic about what is being built. Two areas in particular make me genuinely optimistic because they force honesty back into the conversation: physical AI and agentic actions.
@@ -295,7 +418,7 @@
             Once an agent books, buys, compares, or coordinates for you, relevance, trust, and monetization stop being separate jobs. If an agent nudges you toward a worse option because someone paid for placement, you feel betrayed immediately and stop trusting it. That tension is actually exciting. It creates a real chance to align commercial models from the start, where businesses earn prominence by being the right option in that exact moment, not by shouting loudest across a cluttered screen.
           </p>
 
-          <h2>A progressive case for building, with rules</h2>
+          <h2 id="sec-progressive">A progressive case for building, with rules</h2>
 
           <p>
             Politically, I come at all of this from a progressive point of view, though not the reflexively anti-tech version that sometimes dominates the conversation. Being progressive should mean caring deeply about who gets boxed out when a new economy forms, who captures the productivity gains, and whether public institutions get stronger or weaker as technology advances.
@@ -323,13 +446,37 @@
             <button id="copy-essay-link" type="button" class="btn-small" onclick="copyEssayLink()">
               Copy essay link
             </button>
-            <button type="button" class="btn-small" onclick="navigateTo('positions')">
-              Read "Where I Stand"
-            </button>
+            <a href="https://www.linkedin.com/in/mohsinalvi1/" target="_blank" rel="noopener noreferrer" class="btn-small">
+              Discuss on LinkedIn &nearr;
+            </a>
             <button type="button" class="link-accent" onclick="navigateTo('home')">
               Back to Home
             </button>
           </div>
+        </div>
+
+        <div class="essay-upcoming">
+          <p class="queue-heading">Coming Next</p>
+          <ul class="draft-list">
+            <li class="draft-item">
+              <div>
+                <p class="draft-title">When Ads Become Actions</p>
+                <p class="draft-desc">Why AI commercialization needs alignment from day one.</p>
+              </div>
+              <div class="draft-meta">
+                <span class="status-badge">Drafting / Jan 2027</span>
+              </div>
+            </li>
+            <li class="draft-item">
+              <div>
+                <p class="draft-title">Why Physical AI Keeps Us Honest</p>
+                <p class="draft-desc">Gravity, safety, and real-world latency leave less room for hype.</p>
+              </div>
+              <div class="draft-meta">
+                <span class="status-badge">Outlined / Feb 2027</span>
+              </div>
+            </li>
+          </ul>
         </div>
       </div>
     </section>
@@ -390,26 +537,43 @@
     <!-- ==================== VIEW: ABOUT ==================== -->
     <section id="view-about" class="view-panel hidden">
       <div class="page-intro">
-        <p class="eyebrow">Background</p>
+        <p class="eyebrow">Background &amp; Contact</p>
         <h1>About Mohsin</h1>
+        <p>
+          Google Lead PM working on agents that take actions in Maps, AI discovery, and agent commerce.
+        </p>
       </div>
 
       <div class="about-prose">
         <p>
-          I am a product leader based in the San Francisco Bay Area. Over the past decade, I have worked on consumer technology, discovery, digital trust, payments, and AI commercialization at global scale.
+          I am a Lead PM at Google, based in the San Francisco Bay Area. Right now I work on agents that take actions in Maps, mostly focused on AI discovery and agent commerce.
         </p>
 
         <p>
-          My path into tech was not a straight line, and I think that is mostly a good thing. I started my career teaching high school mathematics in Baltimore City through Teach For America, which remains the single biggest influence on how I think about leadership, clarity, and public institutions. After that, I worked as a hospital operations consultant across the United States, where I saw firsthand how useful automation can be when it supports people rather than pretending to replace human judgment.
+          My path into tech was not a straight line, and I think that is mostly a good thing. I started out teaching high school math in Baltimore City through Teach For America, which is still the biggest influence on how I think about leadership, clarity, and public institutions. After that, I worked in hospital operations, where I saw firsthand how useful automation can be when it supports people rather than pretending to replace human judgment. Along the way, I studied systems engineering at Illinois, education at Johns Hopkins, and business at UC Berkeley Haas.
         </p>
 
         <p>
-          Along the way, I studied systems engineering at the University of Illinois Urbana-Champaign, education at Johns Hopkins University, and business at UC Berkeley's Haas School of Business.
+          I built this site as a personal place to think out loud about AI, commercialization, physical systems, agentic actions, tech policy, and progressive politics.
         </p>
+      </div>
 
+      <div id="contact" class="contact-card">
+        <h2>Contact</h2>
         <p>
-          I built this site as a personal place to think out loud about AI, commercialization, physical systems, agentic tools, tech policy, and progressive politics.
+          The best way to reach me is on LinkedIn or by email. I am always open to conversations on consumer AI, agent commerce, policy, or ideas in response to these essays.
         </p>
+        <div class="contact-links">
+          <a href="https://www.linkedin.com/in/mohsinalvi1/" target="_blank" rel="noopener noreferrer" class="btn-primary">
+            LinkedIn &nearr;
+          </a>
+          <a href="mailto:mohsinalvi1@gmail.com" class="btn-secondary">
+            mohsinalvi1@gmail.com
+          </a>
+          <a href="https://github.com/mohsinalvi1-coder" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+            GitHub &nearr;
+          </a>
+        </div>
       </div>
 
       <div class="disclaimer-box">
@@ -417,15 +581,6 @@
         <p>
           Everything published on this website reflects my personal views alone. Nothing here represents the opinions, positions, strategies, or products of Google or any other current or past employer, institution, or organization.
         </p>
-      </div>
-
-      <div class="external-links">
-        <a href="https://www.linkedin.com/in/mohsinalvi1/" target="_blank" rel="noopener noreferrer" class="link-accent">
-          LinkedIn &nearr;
-        </a>
-        <a href="https://github.com/mohsinalvi1-coder" target="_blank" rel="noopener noreferrer">
-          GitHub &nearr;
-        </a>
       </div>
     </section>
 
@@ -442,6 +597,8 @@
         <button type="button" onclick="navigateTo('essay')">Essays</button>
         <button type="button" onclick="navigateTo('positions')">Where I Stand</button>
         <button type="button" onclick="navigateTo('about')">About</button>
+        <a href="https://www.linkedin.com/in/mohsinalvi1/" target="_blank" rel="noopener noreferrer">LinkedIn &nearr;</a>
+        <a href="mailto:mohsinalvi1@gmail.com">Email</a>
       </div>
     </div>
   </footer>
@@ -451,27 +608,27 @@
       commercialization: {
         title: "AI commercialization without enshittification",
         body: "AI products have to pay their bills, and subscriptions alone will not cover everyone globally. The real challenge is building commercial models that align with user intent instead of flooding conversational interfaces with clutter and dark patterns.",
-        next: "Related draft: When Ads Become Actions"
+        next: "Upcoming: When Ads Become Actions (Drafting / Jan 2027)"
       },
       agentic: {
         title: "Agentic actions raise the bar on trust",
         body: "When software moves from showing results to taking actions on your behalf, relevance, transparency, and monetization become one problem. Users should always know what an agent is doing and whose side it is on.",
-        next: "Covered in Issue 01: Between the Doomers and the Moonshotters"
+        next: "Published in Issue 01: Between the Doomers and the Moonshotters (Dec 20, 2026)"
       },
       physical: {
         title: "Physical AI forces real engineering honesty",
         body: "Robots, vehicles, and real-world automation cannot hide behind synthetic demos. Safety, latency, and physical constraints force teams to build systems that actually work alongside humans.",
-        next: "Related draft: Why Physical AI Keeps Us Honest"
+        next: "Upcoming: Why Physical AI Keeps Us Honest (Outlined / Feb 2027)"
       },
       policy: {
         title: "Policy grounded in real incentives, not sci-fi panic",
         body: "Effective AI policy focuses on competition, clear commercial disclosures, real-world safety standards, and institutional capacity, not licensing rules that quietly lock in incumbents.",
-        next: "Covered in Issue 01: Between the Doomers and the Moonshotters"
+        next: "Published in Issue 01: Between the Doomers and the Moonshotters (Dec 20, 2026)"
       },
       progressive: {
         title: "Progressive politics that builds instead of stalling",
         body: "Strong public schools, accessible healthcare, fair labor transitions, and open markets that do not box people out. Technology should expand public capacity and shared prosperity, not concentrate power.",
-        next: "Related draft: What a Baltimore Math Classroom Taught Me About Tech Policy"
+        next: "Upcoming: What a Baltimore Math Classroom Taught Me About Tech Policy (Planned / Mar 2027)"
       }
     };
 
@@ -486,16 +643,23 @@
       home: 'Mohsin Alvi | Notes on AI, Policy, and Real Systems',
       essay: 'Between the Doomers and the Moonshotters | Mohsin Alvi',
       positions: 'Where I Stand | Mohsin Alvi',
-      about: 'About | Mohsin Alvi'
+      about: 'About & Contact | Mohsin Alvi'
+    };
+
+    var DESCRIPTIONS = {
+      home: 'Personal site and essays by Mohsin Alvi, Google Lead PM working on agents that take actions in Maps, AI discovery, and agent commerce.',
+      essay: 'Why both AI doomers and moonshot capitalists miss what actually matters: real incentives, physical constraints, and who holds the steering wheel.',
+      positions: 'Working theses by Mohsin Alvi on AI commercialization, agentic actions, physical AI, tech policy, and pragmatic progressive politics.',
+      about: 'About Mohsin Alvi: Google Lead PM working on agents that take actions in Maps, AI discovery, and agent commerce. Personal notes and contact.'
     };
 
     var currentView = 'home';
 
     function viewFromHash() {
       var hash = window.location.hash || '';
-      if (hash.indexOf('#essay') === 0) return 'essay';
+      if (hash.indexOf('#essay') === 0 || hash.indexOf('#sec-') === 0) return 'essay';
       if (hash === '#positions') return 'positions';
-      if (hash === '#about') return 'about';
+      if (hash === '#about' || hash === '#contact') return 'about';
       return 'home';
     }
 
@@ -516,6 +680,10 @@
       });
 
       document.title = TITLES[view] || TITLES.home;
+      var metaDesc = document.querySelector('meta[name="description"]');
+      if (metaDesc && DESCRIPTIONS[view]) {
+        metaDesc.setAttribute('content', DESCRIPTIONS[view]);
+      }
 
       var progressShell = document.getElementById('progress-shell');
       if (view === 'essay') {
@@ -568,12 +736,13 @@
       });
     }
 
-    function updateThemeButton() {
+    function updateThemeButtons() {
       var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-      var btn = document.getElementById('theme-toggle');
-      if (btn) {
-        btn.textContent = isDark ? 'Light' : 'Dark';
-      }
+      var label = isDark ? 'Light' : 'Dark';
+      ['theme-toggle-mobile', 'theme-toggle-desktop'].forEach(function (id) {
+        var btn = document.getElementById(id);
+        if (btn) btn.textContent = label;
+      });
     }
 
     function toggleTheme() {
@@ -587,7 +756,7 @@
       try {
         localStorage.setItem('ma-theme', next);
       } catch (e) {}
-      updateThemeButton();
+      updateThemeButtons();
     }
 
     function copyEssayLink() {
@@ -611,14 +780,16 @@
 
     window.addEventListener('scroll', updateProgress, { passive: true });
     window.addEventListener('hashchange', function () {
-      renderView(viewFromHash(), true);
+      var hash = window.location.hash || '';
+      var isSectionJump = hash.indexOf('#sec-') === 0 || hash === '#contact';
+      renderView(viewFromHash(), !isSectionJump);
     });
     window.addEventListener('popstate', function () {
       renderView(viewFromHash(), false);
     });
 
     selectTopic('commercialization');
-    updateThemeButton();
+    updateThemeButtons();
     renderView(viewFromHash(), false);
   </script>
 </body>
