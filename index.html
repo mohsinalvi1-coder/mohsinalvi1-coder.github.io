@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mohsin Alvi | Notes on AI, Policy, and Real Systems</title>
+  <meta name="description" content="Personal notes and essays by Mohsin Alvi on AI, commercialization, agentic actions, physical AI, tech policy, and progressive politics." />
+  <meta property="og:title" content="Mohsin Alvi | Notes on AI, Policy, and Real Systems" />
+  <meta property="og:description" content="Personal essays on AI, policy, commercialization, physical AI, and agentic systems. Views are strictly my own." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://mohsinalvi1-coder.github.io/" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231c1917'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='36' fill='%23faf8f5'%3EM%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('ma-theme');
+        if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- Reading progress bar (visible on essay view) -->
+  <div id="progress-shell" class="progress-shell hidden" aria-hidden="true">
+    <div id="reading-progress" class="progress-bar"></div>
+  </div>
+
+  <!-- Independence Banner -->
+  <div class="disclaimer-bar">
+    <div class="container disclaimer-inner">
+      <span>
+        <strong>Personal site.</strong>
+        All views here are strictly my own and do not represent Google or any other affiliation.
+      </span>
+      <span class="location-tag">San Francisco, CA</span>
+    </div>
+  </div>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <button id="brand-home" type="button" class="wordmark" onclick="navigateTo('home')">
+        Mohsin Alvi
+      </button>
+
+      <div class="header-controls">
+        <nav aria-label="Primary navigation" class="site-nav">
+          <button id="nav-home" type="button" class="nav-link" onclick="navigateTo('home')" aria-current="page">
+            Home
+          </button>
+          <button id="nav-essay" type="button" class="nav-link" onclick="navigateTo('essay')">
+            Essays
+          </button>
+          <button id="nav-positions" type="button" class="nav-link" onclick="navigateTo('positions')">
+            Where I Stand
+          </button>
+          <button id="nav-about" type="button" class="nav-link" onclick="navigateTo('about')">
+            About
+          </button>
+        </nav>
+
+        <button id="theme-toggle" type="button" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle color theme">
+          Dark
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container site-main">
+
+    <!-- ==================== VIEW: HOME ==================== -->
+    <section id="view-home" class="view-panel">
+      <div class="masthead">
+        <p class="eyebrow">Personal Notebook</p>
+        <h1>
+          Notes on AI, policy, commercialization, and building systems that actually hold up in the real world.
+        </h1>
+        <p class="masthead-lead">
+          I spend my days thinking about consumer products, AI, and how new technology meets real markets. Most of the public debate right now sits at two noisy extremes: people convinced AI will end the world by Friday, and moonshot capitalists convinced unregulated scale fixes everything. I think both camps miss the real work.
+        </p>
+        <div class="button-row">
+          <button id="hero-read-essay" type="button" class="btn-primary" onclick="navigateTo('essay')">
+            Read the first essay
+          </button>
+          <button id="hero-positions" type="button" class="btn-secondary" onclick="navigateTo('positions')">
+            Read where I stand
+          </button>
+        </div>
+      </div>
+
+      <!-- Featured Published Essay -->
+      <div class="block-section">
+        <div class="section-header">
+          <h2 class="section-label">Latest Essay</h2>
+          <span class="section-hint">Issue 01</span>
+        </div>
+
+        <article class="featured-card">
+          <div class="meta-line">
+            <span>December 20, 2026</span>
+            <span>/</span>
+            <span>7 min read</span>
+            <span>/</span>
+            <span class="meta-accent">AI, Policy &amp; Incentives</span>
+          </div>
+
+          <h3 class="featured-title">
+            <button type="button" onclick="navigateTo('essay')">
+              Between the Doomers and the Moonshotters
+            </button>
+          </h3>
+
+          <p class="featured-excerpt">
+            There are two loud rooms in tech right now. In one, people talk like a language model is a few quarters away from ending civilization. In the other, people talk like pouring another hundred billion into compute will solve every social problem if governments just step aside. Both rooms share a strange blind spot: neither one spends much time on how ordinary people actually live, work, or decide what to trust.
+          </p>
+
+          <div class="featured-footer">
+            <button id="card-read-essay" type="button" class="link-accent" onclick="navigateTo('essay')">
+              Continue reading &rarr;
+            </button>
+            <span class="note-muted">Personal view only</span>
+          </div>
+        </article>
+      </div>
+
+      <!-- Interactive Themes Explorer -->
+      <div class="block-section">
+        <div class="section-header">
+          <h2 class="section-label">What I Write About</h2>
+          <span class="section-hint">Select a topic to read the core thesis</span>
+        </div>
+
+        <div class="topic-tabs" role="tablist" aria-label="Topics">
+          <button type="button" role="tab" data-topic="commercialization" class="topic-btn" onclick="selectTopic('commercialization')">
+            AI Commercialization
+          </button>
+          <button type="button" role="tab" data-topic="agentic" class="topic-btn" onclick="selectTopic('agentic')">
+            Agentic Actions
+          </button>
+          <button type="button" role="tab" data-topic="physical" class="topic-btn" onclick="selectTopic('physical')">
+            Physical AI
+          </button>
+          <button type="button" role="tab" data-topic="policy" class="topic-btn" onclick="selectTopic('policy')">
+            Policy &amp; Politics
+          </button>
+          <button type="button" role="tab" data-topic="progressive" class="topic-btn" onclick="selectTopic('progressive')">
+            Progressive Pragmatism
+          </button>
+        </div>
+
+        <div id="topic-panel" class="topic-panel">
+          <h3 id="topic-title"></h3>
+          <p id="topic-body"></p>
+          <p id="topic-next" class="topic-next"></p>
+        </div>
+      </div>
+
+      <!-- Upcoming Drafts -->
+      <div class="block-section">
+        <div class="section-header">
+          <h2 class="section-label">In the Notebook (Upcoming)</h2>
+          <span class="section-hint">Drafts</span>
+        </div>
+
+        <ul class="draft-list">
+          <li class="draft-item">
+            <div>
+              <p class="draft-title">When Ads Become Actions</p>
+              <p class="draft-desc">Why AI commercialization needs alignment from day one, before clutter ruins the interface.</p>
+            </div>
+            <span class="draft-status">Sketching</span>
+          </li>
+          <li class="draft-item">
+            <div>
+              <p class="draft-title">Why Physical AI Keeps Us Honest</p>
+              <p class="draft-desc">Gravity, safety, and real-world latency leave a lot less room for empty benchmark hype.</p>
+            </div>
+            <span class="draft-status">Sketching</span>
+          </li>
+          <li class="draft-item">
+            <div>
+              <p class="draft-title">What a Baltimore Math Classroom Taught Me About Tech Policy</p>
+              <p class="draft-desc">Public institutions are not broken software waiting for a disruption pitch deck.</p>
+            </div>
+            <span class="draft-status">Sketching</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: ESSAY #1 ==================== -->
+    <section id="view-essay" class="view-panel hidden">
+      <div class="essay-shell">
+        <div class="essay-topbar">
+          <button id="essay-back-home" type="button" class="back-link" onclick="navigateTo('home')">
+            &larr; Back to Home
+          </button>
+
+          <div class="reader-tools">
+            <span class="tool-label">Text size</span>
+            <button type="button" id="size-sm" class="size-btn" onclick="setFontSize('sm')">S</button>
+            <button type="button" id="size-md" class="size-btn active" onclick="setFontSize('md')">M</button>
+            <button type="button" id="size-lg" class="size-btn" onclick="setFontSize('lg')">L</button>
+          </div>
+        </div>
+
+        <header class="essay-header">
+          <div class="meta-line">
+            <span>Issue 01</span>
+            <span>/</span>
+            <span>December 20, 2026</span>
+            <span>/</span>
+            <span>7 min read</span>
+          </div>
+
+          <h1>Between the Doomers and the Moonshotters</h1>
+
+          <p class="essay-subtitle">
+            Why both ends of the AI debate miss what actually matters: real incentives, physical constraints, and who holds the steering wheel.
+          </p>
+
+          <div class="essay-note">
+            Note: These are my personal views and do not represent Google or any other employer or organization.
+          </div>
+        </header>
+
+        <article id="essay-prose" class="essay-body size-md">
+          <p>
+            If you spend enough time around Silicon Valley and Washington right now, you start to feel like there are only two rooms you are allowed to stand in.
+          </p>
+
+          <p>
+            In the first room, people speak in hushed tones about existential catastrophe. Every new model release is treated like a countdown clock. The focus jumps straight past the tools sitting on our desks today to hypothetical superintelligences escaping containment and wiping out humanity.
+          </p>
+
+          <p>
+            In the second room, people treat every social constraint as a bug. Their answer to almost any question is more compute, more capital, less friction, and fewer rules. Pour enough money into the frontier, trust the market to sort out the winners, and assume the benefits will eventually trickle down to everyone else.
+          </p>
+
+          <p>
+            I find myself arguing with both rooms. Not because I like sitting on the fence, and not because I think AI is unimportant. I think AI is genuinely path bending. The problem is that both extremes let powerful people off the hook for the harder, less glamorous work right in front of us.
+          </p>
+
+          <h2>What the doomers get wrong</h2>
+
+          <p>
+            Start with the doom crowd. Spending years debating science fiction extinction timelines feels serious, but in practice it sucks oxygen away from problems that are already real.
+          </p>
+
+          <p>
+            When lawmakers hear that AI might end humanity, they rarely spend their limited bandwidth on market concentration, consumer transparency, worker transition, or how small businesses compete when giant platforms control distribution. Even worse, apocalyptic rhetoric quietly helps the largest incumbents. If you convince the public that frontier models are as dangerous as nuclear material, the logical response is heavy licensing regimes that only a handful of trillion-dollar balance sheets can afford to comply with.
+          </p>
+
+          <p>
+            Fear also pushes ordinary people away from tools they should be helping shape. When a public school teacher, a nurse, or a small business owner is told this technology is either a magic wand or an existential threat, neither message helps them use it well or push back when a vendor sells them junk.
+          </p>
+
+          <h2>What the moonshot capitalists get wrong</h2>
+
+          <p>
+            The all-in accelerationists are no better. Their worldview assumes that if you just scale the technology fast enough, economic growth will outrun every messy consequence.
+          </p>
+
+          <p>
+            Anyone who has actually worked outside tech knows how poorly that assumption travels. Before I worked in product, I taught high school math in Baltimore and later worked in hospital operations. Those two experiences left a permanent mark on how I think about automation. Automation is genuinely useful when it takes repetitive grunt work off a human's plate so they can focus on judgment, care, and teaching. It fails badly when someone mistakes a complex human institution for a software optimization problem.
+          </p>
+
+          <blockquote>
+            "If people cannot tell what a system is doing, or who it is actually working for, the quality of the underlying model stops mattering."
+          </blockquote>
+
+          <p>
+            In consumer software, if an experiment goes sideways, you roll back a flag and apologize in a blog post. In healthcare, education, local transit, or household finance, regular people absorb the cost when someone moves fast and breaks things. Unchecked markets are great at chasing short-term engagement and terrible at protecting long-term trust. A lot of real product work is simply saying no to changes that test well on a quarterly business metric and badly on user trust.
+          </p>
+
+          <h2>Why physical AI and agentic actions keep me optimistic</h2>
+
+          <p>
+            For all my skepticism of the loudest voices, I am not a cynic about what is being built. Two areas in particular make me genuinely optimistic because they force honesty back into the conversation: physical AI and agentic actions.
+          </p>
+
+          <p>
+            Physical AI, whether in robotics, logistics, manufacturing, or mobility, cannot hide behind a slick demo video for long. The physical world pushes back. Gravity, weather, hardware wear, latency, and human safety do not care about benchmark scores. Building AI that operates reliably in real physical environments demands discipline, real safety engineering, and clear accountability. It also points toward tangible productivity gains in places where the economy actually has shortages and dangerous, exhausting work.
+          </p>
+
+          <p>
+            Agentic software creates a different kind of forcing function, especially for commercialization. For twenty years, the internet ran on a fairly simple trade: free tools funded by attention and ad clutter. That model strains to the breaking point once software stops handing you a list of links and starts recommending decisions or taking actions on your behalf.
+          </p>
+
+          <p>
+            Once an agent books, buys, compares, or coordinates for you, relevance, trust, and monetization stop being separate jobs. If an agent nudges you toward a worse option because someone paid for placement, you feel betrayed immediately and stop trusting it. That tension is actually exciting. It creates a real chance to align commercial models from the start, where businesses earn prominence by being the right option in that exact moment, not by shouting loudest across a cluttered screen.
+          </p>
+
+          <h2>A progressive case for building, with rules</h2>
+
+          <p>
+            Politically, I come at all of this from a progressive point of view, though not the reflexively anti-tech version that sometimes dominates the conversation. Being progressive should mean caring deeply about who gets boxed out when a new economy forms, who captures the productivity gains, and whether public institutions get stronger or weaker as technology advances.
+          </p>
+
+          <p>
+            We do not have to choose between freezing innovation and handing the entire future to a few unaccountable balance sheets. Smart policy means clear provenance and disclosure when systems are acting commercially, real competition policy so open ecosystems and smaller builders have room to breathe, serious public investment in education and retraining, and practical safety standards tied to actual harms rather than science fiction.
+          </p>
+
+          <p>
+            The most important work in AI over the next decade will not happen in apocalyptic manifestos or trillion-dollar hype decks. It will happen in the boring middle: clear product incentives, physical systems that work safely on a rainy Tuesday, honest business models, and public rules written for the people who actually live with the outcomes.
+          </p>
+
+          <p>
+            That is what I plan to write about here. Short, honest notes on AI, commercialization, physical systems, policy, and politics, worked out in plain English.
+          </p>
+        </article>
+
+        <div class="essay-footer">
+          <div>
+            <p class="author-credit">Written by Mohsin Alvi</p>
+            <p class="note-muted" style="margin:0;">Personal opinions only. Not affiliated with or endorsed by Google.</p>
+          </div>
+          <div class="essay-actions">
+            <button id="copy-essay-link" type="button" class="btn-small" onclick="copyEssayLink()">
+              Copy essay link
+            </button>
+            <button type="button" class="btn-small" onclick="navigateTo('positions')">
+              Read "Where I Stand"
+            </button>
+            <button type="button" class="link-accent" onclick="navigateTo('home')">
+              Back to Home
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: WHERE I STAND ==================== -->
+    <section id="view-positions" class="view-panel hidden">
+      <div class="page-intro">
+        <p class="eyebrow">Working Theses</p>
+        <h1>Where I Stand</h1>
+        <p>
+          A short map of the views behind this site. Strong opinions, open to being proven wrong with real evidence.
+        </p>
+      </div>
+
+      <div>
+        <div class="position-item">
+          <p class="position-num">01 / THE DEBATE</p>
+          <h2>Skeptical of both doomers and moonshot capitalists</h2>
+          <p>
+            Doomers distract from concrete policy work by turning everything into sci-fi panic, often handing regulatory moats to incumbents in the process. Moonshot capitalists pretend markets automatically produce fair outcomes if regulators step aside. Real progress takes practical builders, honest unit economics, and democratic guardrails working together.
+          </p>
+        </div>
+
+        <div class="position-item">
+          <p class="position-num">02 / COMMERCIALIZATION</p>
+          <h2>Monetization has to be aligned with user trust from day one</h2>
+          <p>
+            Free internet services need real business models, and advertising is not inherently evil. Clutter, dark patterns, and hidden incentives are. As AI interfaces move toward recommendations and agentic actions, paid placements only work long term when they genuinely serve user intent and stay transparent. If a product trades away trust for short-term revenue, users eventually leave or deploy agents to block it.
+          </p>
+        </div>
+
+        <div class="position-item">
+          <p class="position-num">03 / AGENTIC ACTIONS</p>
+          <h2>Agents change the bar for clarity and control</h2>
+          <p>
+            The jump from answering a question to taking an action in the world is not just a UX tweak. People need to know what an agent is doing, what tradeoffs it weighed, and whose interests it serves. The best agentic tools will feel calm, legible, and reversible, not like a black box acting behind your back.
+          </p>
+        </div>
+
+        <div class="position-item">
+          <p class="position-num">04 / PHYSICAL AI</p>
+          <h2>Real-world constraints produce better technology</h2>
+          <p>
+            Bits are forgiving; atoms are not. Robotics, autonomous mobility, and industrial systems force AI teams to care about reliability, safety margins, supply chains, and human collaboration. Done right, physical AI should relieve grueling work and expand real-world capacity rather than hollowing out communities.
+          </p>
+        </div>
+
+        <div class="position-item">
+          <p class="position-num">05 / POLICY &amp; POLITICS</p>
+          <h2>Progressive values require functional institutions and open opportunity</h2>
+          <p>
+            I believe in strong public education, accessible healthcare, fair competition, and making sure emerging industries do not lock out underrepresented founders and workers. Good progressive politics embraces technological capability when it lowers costs and expands opportunity, while insisting on accountability, labor protections, and fair distribution of the gains.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: ABOUT ==================== -->
+    <section id="view-about" class="view-panel hidden">
+      <div class="page-intro">
+        <p class="eyebrow">Background</p>
+        <h1>About Mohsin</h1>
+      </div>
+
+      <div class="about-prose">
+        <p>
+          I am a product leader based in the San Francisco Bay Area. Over the past decade, I have worked on consumer technology, discovery, digital trust, payments, and AI commercialization at global scale.
+        </p>
+
+        <p>
+          My path into tech was not a straight line, and I think that is mostly a good thing. I started my career teaching high school mathematics in Baltimore City through Teach For America, which remains the single biggest influence on how I think about leadership, clarity, and public institutions. After that, I worked as a hospital operations consultant across the United States, where I saw firsthand how useful automation can be when it supports people rather than pretending to replace human judgment.
+        </p>
+
+        <p>
+          Along the way, I studied systems engineering at the University of Illinois Urbana-Champaign, education at Johns Hopkins University, and business at UC Berkeley's Haas School of Business.
+        </p>
+
+        <p>
+          I built this site as a personal place to think out loud about AI, commercialization, physical systems, agentic tools, tech policy, and progressive politics.
+        </p>
+      </div>
+
+      <div class="disclaimer-box">
+        <p class="box-label">Disclaimer</p>
+        <p>
+          Everything published on this website reflects my personal views alone. Nothing here represents the opinions, positions, strategies, or products of Google or any other current or past employer, institution, or organization.
+        </p>
+      </div>
+
+      <div class="external-links">
+        <a href="https://www.linkedin.com/in/mohsinalvi1/" target="_blank" rel="noopener noreferrer" class="link-accent">
+          LinkedIn &nearr;
+        </a>
+        <a href="https://github.com/mohsinalvi1-coder" target="_blank" rel="noopener noreferrer">
+          GitHub &nearr;
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-name">Mohsin Alvi</p>
+        <p class="footer-disclaimer">Personal opinions only. Not affiliated with or endorsed by Google or any other organization.</p>
+      </div>
+      <div class="footer-nav">
+        <button type="button" onclick="navigateTo('essay')">Essays</button>
+        <button type="button" onclick="navigateTo('positions')">Where I Stand</button>
+        <button type="button" onclick="navigateTo('about')">About</button>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    var TOPICS = {
+      commercialization: {
+        title: "AI commercialization without enshittification",
+        body: "AI products have to pay their bills, and subscriptions alone will not cover everyone globally. The real challenge is building commercial models that align with user intent instead of flooding conversational interfaces with clutter and dark patterns.",
+        next: "Related draft: When Ads Become Actions"
+      },
+      agentic: {
+        title: "Agentic actions raise the bar on trust",
+        body: "When software moves from showing results to taking actions on your behalf, relevance, transparency, and monetization become one problem. Users should always know what an agent is doing and whose side it is on.",
+        next: "Covered in Issue 01: Between the Doomers and the Moonshotters"
+      },
+      physical: {
+        title: "Physical AI forces real engineering honesty",
+        body: "Robots, vehicles, and real-world automation cannot hide behind synthetic demos. Safety, latency, and physical constraints force teams to build systems that actually work alongside humans.",
+        next: "Related draft: Why Physical AI Keeps Us Honest"
+      },
+      policy: {
+        title: "Policy grounded in real incentives, not sci-fi panic",
+        body: "Effective AI policy focuses on competition, clear commercial disclosures, real-world safety standards, and institutional capacity, not licensing rules that quietly lock in incumbents.",
+        next: "Covered in Issue 01: Between the Doomers and the Moonshotters"
+      },
+      progressive: {
+        title: "Progressive politics that builds instead of stalling",
+        body: "Strong public schools, accessible healthcare, fair labor transitions, and open markets that do not box people out. Technology should expand public capacity and shared prosperity, not concentrate power.",
+        next: "Related draft: What a Baltimore Math Classroom Taught Me About Tech Policy"
+      }
+    };
+
+    var HASH_MAP = {
+      home: '',
+      essay: '#essay/between-the-doomers-and-the-moonshotters',
+      positions: '#positions',
+      about: '#about'
+    };
+
+    var TITLES = {
+      home: 'Mohsin Alvi | Notes on AI, Policy, and Real Systems',
+      essay: 'Between the Doomers and the Moonshotters | Mohsin Alvi',
+      positions: 'Where I Stand | Mohsin Alvi',
+      about: 'About | Mohsin Alvi'
+    };
+
+    var currentView = 'home';
+
+    function viewFromHash() {
+      var hash = window.location.hash || '';
+      if (hash.indexOf('#essay') === 0) return 'essay';
+      if (hash === '#positions') return 'positions';
+      if (hash === '#about') return 'about';
+      return 'home';
+    }
+
+    function renderView(view, shouldScroll) {
+      currentView = view;
+      ['home', 'essay', 'positions', 'about'].forEach(function (v) {
+        var section = document.getElementById('view-' + v);
+        var navBtn = document.getElementById('nav-' + v);
+        if (!section || !navBtn) return;
+
+        if (v === view) {
+          section.classList.remove('hidden');
+          navBtn.setAttribute('aria-current', 'page');
+        } else {
+          section.classList.add('hidden');
+          navBtn.removeAttribute('aria-current');
+        }
+      });
+
+      document.title = TITLES[view] || TITLES.home;
+
+      var progressShell = document.getElementById('progress-shell');
+      if (view === 'essay') {
+        progressShell.classList.remove('hidden');
+        updateProgress();
+      } else {
+        progressShell.classList.add('hidden');
+      }
+
+      if (shouldScroll) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function navigateTo(view) {
+      var targetHash = HASH_MAP[view] || '';
+      if (targetHash) {
+        if (window.location.hash !== targetHash) {
+          history.pushState(null, '', targetHash);
+        }
+      } else if (window.location.hash) {
+        history.pushState(null, '', window.location.pathname + window.location.search);
+      }
+      renderView(view, true);
+    }
+
+    function selectTopic(key) {
+      var data = TOPICS[key];
+      if (!data) return;
+
+      document.getElementById('topic-title').textContent = data.title;
+      document.getElementById('topic-body').textContent = data.body;
+      document.getElementById('topic-next').textContent = data.next;
+
+      document.querySelectorAll('.topic-btn').forEach(function (btn) {
+        var isActive = btn.getAttribute('data-topic') === key;
+        btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        btn.classList.toggle('active', isActive);
+      });
+    }
+
+    function setFontSize(size) {
+      var prose = document.getElementById('essay-prose');
+      prose.classList.remove('size-sm', 'size-md', 'size-lg');
+      prose.classList.add('size-' + size);
+
+      ['sm', 'md', 'lg'].forEach(function (s) {
+        var btn = document.getElementById('size-' + s);
+        btn.classList.toggle('active', s === size);
+      });
+    }
+
+    function updateThemeButton() {
+      var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      var btn = document.getElementById('theme-toggle');
+      if (btn) {
+        btn.textContent = isDark ? 'Light' : 'Dark';
+      }
+    }
+
+    function toggleTheme() {
+      var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      var next = isDark ? 'light' : 'dark';
+      if (next === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      } else {
+        document.documentElement.removeAttribute('data-theme');
+      }
+      try {
+        localStorage.setItem('ma-theme', next);
+      } catch (e) {}
+      updateThemeButton();
+    }
+
+    function copyEssayLink() {
+      var url = window.location.origin + window.location.pathname + '#essay/between-the-doomers-and-the-moonshotters';
+      var btn = document.getElementById('copy-essay-link');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function () {
+          btn.textContent = 'Link copied';
+          setTimeout(function () { btn.textContent = 'Copy essay link'; }, 2000);
+        });
+      }
+    }
+
+    function updateProgress() {
+      if (currentView !== 'essay') return;
+      var scrollTop = window.scrollY || document.documentElement.scrollTop;
+      var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      var pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+      document.getElementById('reading-progress').style.width = pct + '%';
+    }
+
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    window.addEventListener('hashchange', function () {
+      renderView(viewFromHash(), true);
+    });
+    window.addEventListener('popstate', function () {
+      renderView(viewFromHash(), false);
+    });
+
+    selectTopic('commercialization');
+    updateThemeButton();
+    renderView(viewFromHash(), false);
+  </script>
+</body>
+</html>
